@@ -255,6 +255,42 @@ export class MenuModelRegistry {
     }
 
     /**
+     * Checks the given menu model whether it will show a menu with a single submenu.
+     *
+     * @param fullMenuModel the menu model to analyze
+     * @param menuPath the menu's path
+     * @returns if the menu will show a single submenu this returns a menu that will show the child elements of the submenu,
+     * otherwise the given `fullMenuModel` is return
+     */
+    removeSingleRootNode(fullMenuModel: MutableCompoundMenuNode, menuPath: MenuPath): CompoundMenuNode {
+        let menuModel: MenuNode = fullMenuModel;
+
+        // first find the menu node(s) under our menu path
+        const idToSkip = menuPath.length > 0 ? menuPath[menuPath.length - 1] : undefined;
+        if (idToSkip) {
+            menuModel = fullMenuModel;
+            while (menuModel.id === idToSkip) {
+                if (CompoundMenuNode.is(menuModel) && menuModel.children.length === 1) {
+                    menuModel = menuModel.children[0];
+                } else {
+                    break;
+                }
+            }
+        }
+
+        // inspect the node whether it is a single submenu
+        if (CompoundMenuNode.is(menuModel) && menuModel.children.length === 1) {
+            // yes -> only render the submenus children
+            menuModel = menuModel.children[0];
+        } else {
+            // no -> render full menu
+            menuModel = fullMenuModel;
+        }
+
+        return CompoundMenuNode.is(menuModel) ? menuModel : fullMenuModel;
+    }
+
+    /**
      * Returns the {@link MenuPath path} at which a given menu node can be accessed from this registry, if it can be determined.
      * Returns `undefined` if the `parent` of any node in the chain is unknown.
      */
