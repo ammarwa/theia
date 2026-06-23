@@ -19,7 +19,7 @@
     "@theia/callhierarchy": "1.40.0",
     "@theia/console": "1.40.0",
     "@theia/core": "1.40.0",
-    "@theia/debug": "1.40.0",
+    "@theia/debug": "1.69.0",
     "@theia/editor": "1.40.0",
     "@theia/editor-preview": "1.40.0",
     "@theia/electron": "1.40.0",
@@ -49,7 +49,7 @@
     "@theia/scm-extra": "1.40.0",
     "@theia/search-in-workspace": "1.40.0",
     "@theia/secondary-window": "1.40.0",
-    "@theia/task": "1.40.0",
+    "@theia/task": "1.72.3",
     "@theia/terminal": "1.40.0",
     "@theia/timeline": "1.40.0",
     "@theia/toolbar": "1.40.0",
@@ -76,6 +76,6 @@
   },
   "devDependencies": {
     "@theia/cli": "1.40.0",
-    "electron": "^23.2.4"
+    "electron": "^42.4.1"
   }
 }

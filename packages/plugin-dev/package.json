@@ -6,7 +6,7 @@
   "typings": "lib/common/index.d.ts",
   "dependencies": {
     "@theia/core": "1.40.0",
-    "@theia/debug": "1.40.0",
+    "@theia/debug": "1.69.0",
     "@theia/filesystem": "1.40.0",
     "@theia/output": "1.40.0",
     "@theia/plugin-ext": "1.40.0",
